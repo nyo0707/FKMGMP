@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum MGMP — Kabupaten Kediri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/geist@1.0.0/dist/fonts/geist-sans/style.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Geist Sans', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::selection { background: rgba(37,99,235,0.25); color: #1e3a5f; }
+        html { scroll-behavior: smooth; }
+
+        .animate-on-scroll {
+            opacity: 0; transform: translateY(24px); filter: blur(5px);
+            transition: all 0.8s cubic-bezier(0.2,0.8,0.2,1);
+        }
+        .animate-on-scroll.animate { opacity: 1; transform: translateY(0); filter: blur(0); }
+
+        .blob { position:absolute; border-radius:50%; filter:blur(90px); opacity:.35; animation:blobM 14s ease-in-out infinite; pointer-events:none; }
+        .blob-2 { animation-delay:-5s; animation-duration:17s; }
+        .blob-3 { animation-delay:-9s; animation-duration:20s; }
+        @keyframes blobM {
+            0%,100%{transform:translate(0,0) scale(1)} 25%{transform:translate(30px,-40px) scale(1.12)}
+            50%{transform:translate(-20px,30px) scale(.92)} 75%{transform:translate(40px,15px) scale(1.06)}
+        }
+
+        .marquee-track { animation: marq 40s linear infinite; }
+        @keyframes marq { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb, #7c3aed, #db2777);
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+        }
+        .gradient-text-gold {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+        }
+
+        .btn-primary { background: linear-gradient(135deg, #2563eb, #7c3aed); transition: all .4s ease; }
+        .btn-primary:hover { background: linear-gradient(135deg, #3b82f6, #8b5cf6); box-shadow: 0 8px 30px rgba(37,99,235,.35); }
+        .btn-green { background: linear-gradient(135deg, #059669, #0891b2); transition: all .4s ease; }
+        .btn-green:hover { background: linear-gradient(135deg, #10b981, #06b6d4); box-shadow: 0 8px 30px rgba(5,150,105,.35); }
+
+        .card-hover { transition: all .5s cubic-bezier(.2,.8,.2,1); }
+        .card-hover:hover { transform: translateY(-6px); }
+
+        .nav-scrolled {
+            background: rgba(255,255,255,0.92) !important;
+            backdrop-filter: blur(20px) !important;
+            box-shadow: 0 1px 20px rgba(0,0,0,0.06) !important;
+            border-bottom: 1px solid rgba(0,0,0,0.05) !important;
+        }
+        .nav-scrolled .nav-link { color: #374151 !important; }
+        .nav-scrolled .nav-link:hover { color: #2563eb !important; }
+        .nav-scrolled .nav-brand { color: #1e3a5f !important; }
+
+        .forum-row { transition: all .3s ease; }
+        .forum-row:hover { background: #f0f5ff !important; }
+
+        .tab-active { background: linear-gradient(135deg, #2563eb, #7c3aed); color: white !important; box-shadow: 0 4px 15px rgba(37,99,235,.3); }
+
+        .stat-card { position: relative; overflow: hidden; }
+        .stat-card::before {
+            content: ''; position: absolute; top: -50%; right: -50%; width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .toast { animation: tIn .4s ease forwards; }
+        .toast-out { animation: tOut .3s ease forwards; }
+        @keyframes tIn { from{opacity:0;transform:translateY(20px) scale(.95)} to{opacity:1;transform:translateY(0) scale(1)} }
+        @keyframes tOut { from{opacity:1;transform:translateY(0) scale(1)} to{opacity:0;transform:translateY(20px) scale(.95)} }
+
+        .pulse-dot { animation: pDot 2s ease-in-out infinite; }
+        @keyframes pDot { 0%,100%{opacity:.4;transform:scale(1)} 50%{opacity:1;transform:scale(1.5)} }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem !important; }
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-gray-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-transparent transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <a href="#beranda" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 flex items-center justify-center shadow-lg shadow-blue-500/25">
+                    <iconify-icon icon="lucide:graduation-cap" class="text-white text-lg"></iconify-icon>
+                </div>
+                <div>
+                    <span class="nav-brand text-sm sm:text-base font-bold tracking-tight text-white transition-colors duration-300">Forum MGMP</span>
+                    <span class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.15em] text-blue-300 transition-colors duration-300">Kabupaten Kediri</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#beranda" class="nav-link text-xs font-semibold uppercase tracking-widest text-white/80 hover:text-white transition-colors duration-300">Beranda</a>
+                <a href="#tentang" class="nav-link text-xs font-semibold uppercase tracking-widest text-white/80 hover:text-white transition-colors duration-300">Tentang</a>
+                <a href="#forum" class="nav-link text-xs font-semibold uppercase tracking-widest text-white/80 hover:text-white transition-colors duration-300">Forum</a>
+                <a href="#berita" class="nav-link text-xs font-semibold uppercase tracking-widest text-white/80 hover:text-white transition-colors duration-300">Berita</a>
+                <a href="#anggota" class="nav-link text-xs font-semibold uppercase tracking-widest text-white/80 hover:text-white transition-colors duration-300">Anggota</a>
+                <a href="#kontak" class="nav-link text-xs font-semibold uppercase tracking-widest text-white/80 hover:text-white transition-colors duration-300">Kontak</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button onclick="openLogin()" class="hidden sm:inline-flex items-center gap-2 btn-primary text-white px-5 py-2 rounded-xl text-[11px] font-bold uppercase tracking-widest hover:-translate-y-0.5 transition-all duration-300">
+                    <iconify-icon icon="lucide:log-in" class="text-sm"></iconify-icon> Login
+                </button>
+                <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 transition-colors">
+                    <iconify-icon icon="lucide:menu" class="text-lg text-white" id="menuIcon"></iconify-icon>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="lg:hidden hidden bg-white/95 backdrop-blur-xl border-t border-gray-100 shadow-xl">
+            <div class="px-6 py-6 flex flex-col gap-4">
+                <a href="#beranda" class="mobile-link text-sm font-semibold text-gray-600 hover:text-blue-600 py-2">Beranda</a>
+                <a href="#tentang" class="mobile-link text-sm font-semibold text-gray-600 hover:text-blue-600 py-2">Tentang</a>
+                <a href="#forum" class="mobile-link text-sm font-semibold text-gray-600 hover:text-blue-600 py-2">Forum</a>
+                <a href="#berita" class="mobile-link text-sm font-semibold text-gray-600 hover:text-blue-600 py-2">Berita</a>
+                <a href="#anggota" class="mobile-link text-sm font-semibold text-gray-600 hover:text-blue-600 py-2">Anggota</a>
+                <a href="#kontak" class="mobile-link text-sm font-semibold text-gray-600 hover:text-blue-600 py-2">Kontak</a>
+                <button onclick="openLogin()" class="mt-2 btn-primary text-white px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-widest">
+                    <iconify-icon icon="lucide:log-in" class="text-sm mr-2"></iconify-icon>Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section id="beranda" class="relative min-h-[92vh] flex items-center pt-20 overflow-hidden"
+             style="background: linear-gradient(160deg, #0f172a 0%, #1e3a5f 30%, #312e81 60%, #1e1b4b 100%);">
+        <div class="blob w-[600px] h-[600px] bg-blue-500/25 top-0 -left-40"></div>
+        <div class="blob blob-2 w-[500px] h-[500px] bg-violet-500/20 bottom-10 right-0"></div>
+        <div class="blob blob-3 w-[400px] h-[400px] bg-cyan-400/15 top-1/3 left-1/2"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 animate-on-scroll">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-400/20 bg-blue-500/10 backdrop-blur-md">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-400 pulse-dot"></span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-300/80">🏛️ Dinas Pendidikan Kab. Kediri</span>
+                    </div>
+
+                    <h1 class="hero-title text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[0.95] tracking-tight">
+                        <span class="block text-white">Forum</span>
+                        <span class="block font-serif font-light italic gradient-text">MGMP</span>
+                        <span class="block text-white">Kabupaten Kediri</span>
+                    </h1>
+
+                    <p class="text-base lg:text-lg font-light leading-relaxed text-white/50 max-w-lg">
+                        Wadah berhimpun dan berdiskusi bagi guru mata pelajaran se-Kabupaten Kediri untuk meningkatkan kompetensi profesional pendidik.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#forum" class="group inline-flex items-center gap-3 bg-white text-gray-900 px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-widest hover:bg-blue-50 hover:-translate-y-1 transition-all duration-300 shadow-xl shadow-black/10">
+                            Masuk Forum
+                            <iconify-icon icon="lucide:arrow-right" class="text-base group-hover:translate-x-1 transition-transform duration-300"></iconify-icon>
+                        </a>
+                        <a href="#tentang" class="group inline-flex items-center gap-3 border border-white/20 bg-white/5 backdrop-blur-md px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-widest hover:border-white/40 hover:-translate-y-1 transition-all duration-300 text-white">
+                            Pelajari Lebih
+                        </a>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="flex flex-wrap items-center gap-6 sm:gap-10 pt-8 border-t border-white/10">
+                        <div>
+                            <span class="block text-3xl sm:text-4xl font-bold text-white">12</span>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">MGMP Aktif</span>
+                        </div>
+                        <div class="w-px h-10 bg-white/10"></div>
+                        <div>
+                            <span class="block text-3xl sm:text-4xl font-bold text-white">850+</span>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">Anggota Guru</span>
+                        </div>
+                        <div class="w-px h-10 bg-white/10"></div>
+                        <div>
+                            <span class="block text-3xl sm:text-4xl font-bold text-white">320</span>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">Diskusi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative animate-on-scroll hidden lg:block" style="transition-delay:0.2s;">
+                    <div class="relative">
+                        <div class="aspect-square rounded-3xl overflow-hidden shadow-2xl shadow-blue-900/30 border border-white/10">
+                            <img src="https://picsum.photos/seed/mgmp-edu-hero/700/700.jpg" alt="MGMP Kediri"
+                                 class="w-full h-full object-cover brightness-[0.8] contrast-[1.05] saturate-[0.9]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-blue-900/60 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-6 left-6 right-6">
+                                <div class="bg-white/10 backdrop-blur-xl rounded-2xl p-5 border border-white/15">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <iconify-icon icon="lucide:calendar" class="text-blue-300"></iconify-icon>
+                                        <span class="text-[10px] font-bold uppercase tracking-widest text-blue-300">Kegiatan Mendatang</span>
+                                    </div>
+                                    <p class="text-sm font-medium text-white">Workshop Kurikulum Merdeka 2025</p>
+                                    <p class="text-xs text-white/50 mt-1">📅 15 Januari 2025 · Aula Dinas Pendidikan</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-20 h-20 rounded-2xl border border-blue-400/20"></div>
+                        <div class="absolute -bottom-4 -left-4 w-16 h-16 rounded-2xl border border-violet-400/20"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-white/20">Scroll</span>
+            <iconify-icon icon="lucide:chevron-down" class="text-white/20"></iconify-icon>
+        </div>
+    </section>
+
+    <!-- ===== MARQUEE ===== -->
+    <section class="py-4 overflow-hidden bg-gradient-to-r from-blue-600 via-violet-600 to-purple-600">
+        <div class="flex whitespace-nowrap">
+            <div class="marquee-track flex items-center gap-8">
+                <span class="text-sm font-semibold text-white/90">📚 Kurikulum Merdeka</span>
+                <span class="text-white/40">✦</span>
+                <span class="text-sm font-semibold text-white/90">🔬 Pengembangan Profesional</span>
+                <span class="text-white/40">✦</span>
+                <span class="text-sm font-semibold text-white/90">📖 Modul Ajar</span>
+                <span class="text-white/40">✦</span>
+                <span class="text-sm font-semibold text-white/90">🎯 Asesmen Formatif</span>
+                <span class="text-white/40">✦</span>
+                <span class="text-sm font-semibold text-white/90">💡 Pembelajaran Inovatif</span>
+                <span class="text-white/40">✦</span>
+                <span class="text-sm font-semibold text-white/90">🏆 Lomba Guru Berprestasi</span>
+                <span class="text-white/40">✦</span>
+                <span class="text-sm font-semibold text-white/90">🤝 Kolaborasi Antar Guru</span>
+                <span class="text-white/40">✦</span>
+                <span class="text-sm font-semibold text-white/90">📚 Kurikulum Merdeka</span>
+                <span class="text-white/40">✦</span>
+                <span class="text-sm font-semibold text-white/90">🔬 Pengembangan Profesional</span>
+                <span class="text-white/40">✦</span>
+                <span class="text-sm font-semibold text-white/90">📖 Modul Ajar</span>
+                <span class="text-white/40">✦</span>
+                <span class="text-sm font-semibold text-white/90">🎯 Asesmen Formatif</span>
+                <span class="text-white/40">✦</span>
+                <span class="text-sm font-semibold text-white/90">💡 Pembelajaran Inovatif</span>
+                <span class="text-white/40">✦</span>
+                <span class="text-sm font-semibold text-white/90">🏆 Lomba Guru Berprestasi</span>
+                <span class="text-white/40">✦</span>
+                <span class="text-sm font-semibold text-white/90">🤝 Kolaborasi Antar Guru</span>
+                <span class="text-white/40">✦</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TENTANG ===== -->
+    <section id="tentang" class="py-20 lg:py-28 bg-white relative overflow-hidden">
+        <div class="blob w-[400px] h-[400px] bg-blue-100 top-0 right-0 opacity-50"></div>
+        <div class="blob blob-2 w-[300px] h-[300px] bg-violet-100 bottom-0 left-0 opacity-50"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="animate-on-scroll">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-lg">
+                            <img src="https://picsum.photos/seed/mgmp-about1/400/530.jpg" alt="Kegiatan" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-lg mt-8">
+                            <img src="https://picsum.photos/seed/mgmp-about2/400/530.jpg" alt="Workshop" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="animate-on-scroll" style="transition-delay:0.15s;">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-blue-600 mb-4">Tentang Kami</span>
+                    <h2 class="text-3xl lg:text-5xl font-bold leading-[0.95] tracking-tight mb-6 text-gray-900">
+                        Apa Itu <span class="gradient-text">MGMP?</span>
+                    </h2>
+                    <p class="text-base font-light leading-relaxed text-gray-500 mb-5">
+                        <strong class="text-gray-700 font-medium">Musyawarah Guru Mata Pelajaran (MGMP)</strong> adalah wadah organisasi profesional guru mata pelajaran yang berfungsi sebagai forum komunikasi, konsultasi, dan koordinasi dalam pengembangan kompetensi guru.
+                    </p>
+                    <p class="text-base font-light leading-relaxed text-gray-500 mb-8">
+                        Forum MGMP Kabupaten Kediri menaungi <strong class="text-gray-700 font-medium">12 MGMP mata pelajaran</strong> aktif dengan lebih dari 850 anggota guru yang tersebar di seluruh kecamatan di Kabupaten Kediri.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="p-4 rounded-xl bg-blue-50 border border-blue-100">
+                            <iconify-icon icon="lucide:users" class="text-blue-600 text-xl mb-2"></iconify-icon>
+                            <p class="text-sm font-semibold text-gray-800">Kolaborasi</p>
+                            <p class="text-xs text-gray-400 mt-1">Berbagi pengalaman & best practice</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-violet-50 border border-violet-100">
+                            <iconify-icon icon="lucide:book-open" class="text-violet-600 text-xl mb-2"></iconify-icon>
+                            <p class="text-sm font-semibold text-gray-800">Pengembangan</p>
+                            <p class="text-xs text-gray-400 mt-1">Pelatihan & workshop berkala</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+                            <iconify-icon icon="lucide:message-circle" class="text-emerald-600 text-xl mb-2"></iconify-icon>
+                            <p class="text-sm font-semibold text-gray-800">Diskusi</p>
+                            <p class="text-xs text-gray-400 mt-1">Forum online 24/7</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-amber-50 border border-amber-100">
+                            <iconify-icon icon="lucide:award" class="text-amber-600 text-xl mb-2"></iconify-icon>
+                            <p class="text-sm font-semibold text-gray-800">Sertifikasi</p>
+                            <p class="text-xs text-gray-400 mt-1">Pendukung guru berprestasi</p>
+                        </div>
+                    </div>
+
+                    <a href="#forum" class="inline-flex items-center gap-3 btn-primary text-white px-7 py-3.5 rounded-xl text-xs font-bold uppercase tracking-widest hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-blue-500/20">
+                        Gabung Forum <iconify-icon icon="lucide:arrow-right" class="text-sm"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATISTIK ===== -->
+    <section class="py-16 relative overflow-hidden"
+             style="background: linear-gradient(135deg, #1e3a5f 0%, #312e81 50%, #4c1d95 100%);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+                <div class="stat-card card-hover bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 p-6 sm:p-8 text-center">
+                    <iconify-icon icon="lucide:school" class="text-3xl text-blue-300 mb-3"></iconify-icon>
+                    <p class="text-3xl sm:text-4xl font-bold text-white mb-1">12</p>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">MGMP Aktif</p>
+                </div>
+                <div class="stat-card card-hover bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 p-6 sm:p-8 text-center">
+                    <iconify-icon icon="lucide:users" class="text-3xl text-violet-300 mb-3"></iconify-icon>
+                    <p class="text-3xl sm:text-4xl font-bold text-white mb-1">850+</p>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Guru Anggota</p>
+                </div>
+                <div class="stat-card card-hover bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 p-6 sm:p-8 text-center">
+                    <iconify-icon icon="lucide:message-square" class="text-3xl text-pink-300 mb-3"></iconify-icon>
+                    <p class="text-3xl sm:text-4xl font-bold text-white mb-1">320</p>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Topik Diskusi</p>
+                </div>
+                <div class="stat-card card-hover bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 p-6 sm:p-8 text-center">
+                    <iconify-icon icon="lucide:calendar-check" class="text-3xl text-amber-300 mb-3"></iconify-icon>
+                    <p class="text-3xl sm:text-4xl font-bold text-white mb-1">48</p>
+                    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Kegiatan/Tahun</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FORUM DISKUSI ===== -->
+    <section id="forum" class="py-20 lg:py-28 bg-gray-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="max-w-2xl mx-auto text-center mb-12 animate-on-scroll">
+                <span class="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-blue-600 mb-4">💬 Forum Diskusi</span>
+                <h2 class="text-3xl lg:text-5xl font-bold leading-[0.95] tracking-tight mb-5 text-gray-900">
+                    Ruang <span class="gradient-text">Diskusi</span> Guru
+                </h2>
+                <p class="text-base font-light text-gray-500">Tempat berbagi, bertanya, dan berdiskusi seputar pembelajaran dan pendidikan.</p>
+            </div>
+
+            <!-- Forum Tabs -->
+            <div class="flex flex-wrap gap-2 mb-8 animate-on-scroll">
+                <button onclick="filterForum('semua')" data-ft="semua" class="ftab tab-active px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-widest transition-all duration-300">Semua</button>
+                <button onclick="filterForum('kurikulum')" data-ft="kurikulum" class="ftab px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-widest bg-white border border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-600 transition-all duration-300">Kurikulum</button>
+                <button onclick="filterForum('asesmen')" data-ft="asesmen" class="ftab px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-widest bg-white border border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-600 transition-all duration-300">Asesmen</button>
+                <button onclick="filterForum('media')" data-ft="media" class="ftab px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-widest bg-white border border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-600 transition-all duration-300">Media Pembelajaran</button>
+                <button onclick="filterForum('info')" data-ft="info" class="ftab px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-widest bg-white border border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-600 transition-all duration-300">Info Kegiatan</button>
+            </div>
+
+            <!-- New Topic Button -->
+            <div class="flex items-center justify-between mb-6 animate-on-scroll">
+                <p class="text-sm text-gray-400">Menampilkan <span id="forumCount" class="font-bold text-gray-600">8</span> topik</p>
+                <button onclick="openNewTopic()" class="inline-flex items-center gap-2 btn-primary text-white px-5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-widest hover:-translate-y-0.5 transition-all duration-300 shadow-lg shadow-blue-500/20">
+                    <iconify-icon icon="lucide:plus" class="text-sm"></iconify-icon> Buat Topik Baru
+                </button>
+            </div>
+
+            <!-- Forum List -->
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden animate-on-scroll">
+                <div id="forumList">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <button class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-gray-200 text-xs font-bold uppercase tracking-widest text-gray-500 hover:border-blue-300 hover:text-blue-600 transition-all duration-300">
+                    Muat Lebih Banyak <iconify-icon icon="lucide:chevron-down" class="text-sm"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BERITA ===== -->
+    <section id="berita" class="py-20 lg:py-28 bg-white relative overflow-hidden">
+        <div class="blob w-[400px] h-[400px] bg-blue-50 top-0 right-0 opacity-60"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-12 gap-4">
+                <div class="animate-on-scroll">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-blue-600 mb-4">📰 Berita & Artikel</span>
+                    <h2 class="text-3xl lg:text-5xl font-bold leading-[0.95] tracking-tight text-gray-900">
+                        Informasi <span class="gradient-text">Terbaru</span>
+                    </h2>
+                </div>
+                <a href="#" class="animate-on-scroll inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-600 hover:text-blue-700 transition-colors">
+                    Lihat Semua <iconify-icon icon="lucide:arrow-right" class="text-sm"></iconify-icon>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card-hover animate-on-scroll group">
+                    <div class="rounded-2xl border border-gray-100 overflow-hidden bg-white hover:shadow-xl hover:shadow-blue-100/50 transition-all duration-500">
+                        <div class="aspect-[16/10] overflow-hidden">
+                            <img src="https://picsum.photos/seed/mgmp-news1/600/375.jpg" alt="Berita" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-lg bg-blue-50 text-blue-600 border border-blue-100">Kegiatan</span>
+                                <span class="text-[11px] text-gray-400">12 Jan 2025</span>
+                            </div>
+                            <h3 class="text-lg font-bold tracking-tight mb-2 text-gray-900 group-hover:text-blue-600 transition-colors">Workshop Implementasi Kurikulum Merdeka Batch 3</h3>
+                            <p class="text-sm font-light text-gray-400 line-clamp-2">Kegiatan workshop implementasi kurikulum merdeka telah dilaksanakan dengan diikuti oleh 120 guru dari berbagai sekolah...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-hover animate-on-scroll group" style="transition-delay:0.1s;">
+                    <div class="rounded-2xl border border-gray-100 overflow-hidden bg-white hover:shadow-xl hover:shadow-violet-100/50 transition-all duration-500">
+                        <div class="aspect-[16/10] overflow-hidden">
+                            <img src="https://picsum.photos/seed/mgmp-news2/600/375.jpg" alt="Berita" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-lg bg-violet-50 text-violet-600 border border-violet-100">Prestasi</span>
+                                <span class="text-[11px] text-gray-400">8 Jan 2025</span>
+                            </div>
+                            <h3 class="text-lg font-bold tracking-tight mb-2 text-gray-900 group-hover:text-violet-600 transition-colors">Guru MGMP Kediri Raih Juara Lomba Tingkat Provinsi</h3>
+                            <p class="text-sm font-light text-gray-400 line-clamp-2">Prestasi membanggakan diraih oleh guru-guru MGMP Kabupaten Kediri dalam ajang lomba guru berprestasi tingkat Provinsi Jawa Timur...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-hover animate-on-scroll group" style="transition-delay:0.2s;">
+                    <div class="rounded-2xl border border-gray-100 overflow-hidden bg-white hover:shadow-xl hover:shadow-emerald-100/50 transition-all duration-500">
+                        <div class="aspect-[16/10] overflow-hidden">
+                            <img src="https://picsum.photos/seed/mgmp-news3/600/375.jpg" alt="Berita" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-100">Pengumuman</span>
+                                <span class="text-[11px] text-gray-400">3 Jan 2025</span>
+                            </div>
+                            <h3 class="text-lg font-bold tracking-tight mb-2 text-gray-900 group-hover:text-emerald-600 transition-colors">Pendaftaran Anggota MGMP Periode 2025 Dibuka</h3>
+                            <p class="text-sm font-light text-gray-400 line-clamp-2">Pendaftaran anggota baru MGMP Kabupaten Kediri periode 2025 telah resmi dibuka. Guru yang berminat dapat mendaftar secara online...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ANGGOTA / MGMP LIST ===== -->
+    <section id="anggota" class="py-20 lg:py-28 bg-gray-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="max-w-2xl mx-auto text-center mb-12 animate-on-scroll">
+                <span class="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-violet-600 mb-4">👥 MGMP Aktif</span>
+                <h2 class="text-3xl lg:text-5xl font-bold leading-[0.95] tracking-tight mb-5 text-gray-900">
+                    Daftar <span class="gradient-text">MGMP</span>
+                </h2>
+                <p class="text-base font-light text-gray-500">12 MGMP mata pelajaran aktif di Kabupaten Kediri</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="mgmpGrid">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AGENDA ===== -->
+    <section class="py-20 lg:py-28 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+                <div class="animate-on-scroll">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600 mb-4">📅 Agenda Kegiatan</span>
+                    <h2 class="text-3xl lg:text-5xl font-bold leading-[0.95] tracking-tight mb-6 text-gray-900">
+                        Jadwal <span class="gradient-text">Mendatang</span>
+                    </h2>
+
+                    <div class="space-y-4">
+                        <div class="flex gap-4 p-4 rounded-xl border border-gray-100 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-50 transition-all duration-300 bg-white card-hover cursor-pointer">
+                            <div class="flex-shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 flex flex-col items-center justify-center text-white shadow-lg shadow-blue-500/20">
+                                <span class="text-lg font-bold leading-none">15</span>
+                                <span class="text-[9px] font-bold uppercase">Jan</span>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-800">Workshop Kurikulum Merdeka</h4>
+                                <p class="text-xs text-gray-400 mt-0.5">Aula Dinas Pendidikan · 08.00 - 15.00</p>
+                                <span class="inline-block text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-blue-50 text-blue-600 mt-1.5">Pendaftaran Dibuka</span>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 p-4 rounded-xl border border-gray-100 hover:border-violet-200 hover:shadow-lg hover:shadow-violet-50 transition-all duration-300 bg-white card-hover cursor-pointer">
+                            <div class="flex-shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex flex-col items-center justify-center text-white shadow-lg shadow-violet-500/20">
+                                <span class="text-lg font-bold leading-none">22</span>
+                                <span class="text-[9px] font-bold uppercase">Jan</span>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-800">Rapat Koordinasi MGMP Se-Kabupaten</h4>
+                                <p class="text-xs text-gray-400 mt-0.5">Ruang Meeting Disdik · 13.00 - 16.00</p>
+                                <span class="inline-block text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-violet-50 text-violet-600 mt-1.5">Ketua MGMP</span>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 p-4 rounded-xl border border-gray-100 hover:border-emerald-200 hover:shadow-lg hover:shadow-emerald-50 transition-all duration-300 bg-white card-hover cursor-pointer">
+                            <div class="flex-shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex flex-col items-center justify-center text-white shadow-lg shadow-emerald-500/20">
+                                <span class="text-lg font-bold leading-none">05</span>
+                                <span class="text-[9px] font-bold uppercase">Feb</span>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-800">Pelatihan Asesmen Sumatif AKM</h4>
+                                <p class="text-xs text-gray-400 mt-0.5">Lab Komputer SMAN 1 · 09.00 - 14.00</p>
+                                <span class="inline-block text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-amber-50 text-amber-600 mt-1.5">Segera</span>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 p-4 rounded-xl border border-gray-100 hover:border-pink-200 hover:shadow-lg hover:shadow-pink-50 transition-all duration-300 bg-white card-hover cursor-pointer">
+                            <div class="flex-shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 flex flex-col items-center justify-center text-white shadow-lg shadow-pink-500/20">
+                                <span class="text-lg font-bold leading-none">15</span>
+                                <span class="text-[9px] font-bold uppercase">Feb</span>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-800">Supervisi Akademik Guru Baru</h4>
+                                <p class="text-xs text-gray-400 mt-0.5">Berbagai Sekolah · 08.00 - 12.00</p>
+                                <span class="inline-block text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-pink-50 text-pink-600 mt-1.5">Persiapan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="animate-on-scroll" style="transition-delay:0.15s;">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-amber-600 mb-4">📥 Unduhan</span>
+                    <h2 class="text-3xl lg:text-4xl font-bold leading-[0.95] tracking-tight mb-6 text-gray-900">
+                        Dokumen & <span class="gradient-text-gold">Sumber Daya</span>
+                    </h2>
+
+                    <div class="space-y-3">
+                        <a href="#" class="flex items-center gap-4 p-4 rounded-xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50/30 transition-all duration-300 group">
+                            <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-100 transition-colors">
+                                <iconify-icon icon="lucide:file-text" class="text-blue-600"></iconify-icon>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-semibold text-gray-800 truncate">Panduan Kurikulum Merdeka 2025</p>
+                                <p class="text-xs text-gray-400">PDF · 2.4 MB</p>
+                            </div>
+                            <iconify-icon icon="lucide:download" class="text-gray-300 group-hover:text-blue-600 transition-colors"></iconify-icon>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 p-4 rounded-xl border border-gray-100 hover:border-violet-200 hover:bg-violet-50/30 transition-all duration-300 group">
+                            <div class="w-10 h-10 rounded-lg bg-violet-50 flex items-center justify-center flex-shrink-0 group-hover:bg-violet-100 transition-colors">
+                                <iconify-icon icon="lucide:file-spreadsheet" class="text-violet-600"></iconify-icon>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-semibold text-gray-800 truncate">Template RPP Modul Ajar</p>
+                                <p class="text-xs text-gray-400">XLSX · 540 KB</p>
+                            </div>
+                            <iconify-icon icon="lucide:download" class="text-gray-300 group-hover:text-violet-600 transition-colors"></iconify-icon>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 p-4 rounded-xl border border-gray-100 hover:border-emerald-200 hover:bg-emerald-50/30 transition-all duration-300 group">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-100 transition-colors">
+                                <iconify-icon icon="lucide:file-check" class="text-emerald-600"></iconify-icon>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-semibold text-gray-800 truncate">Format Asesmen Diagnostik</p>
+                                <p class="text-xs text-gray-400">DOCX · 320 KB</p>
+                            </div>
+                            <iconify-icon icon="lucide:download" class="text-gray-300 group-hover:text-emerald-600 transition-colors"></iconify-icon>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 p-4 rounded-xl border border-gray-100 hover:border-amber-200 hover:bg-amber-50/30 transition-all duration-300 group">
+                            <div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center flex-shrink-0 group-hover:bg-amber-100 transition-colors">
+                                <iconify-icon icon="lucide:presentation" class="text-amber-600"></iconify-icon>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-semibold text-gray-800 truncate">Materi Workshop Asesmen Formatif</p>
+                                <p class="text-xs text-gray-400">PPTX · 8.1 MB</p>
+                            </div>
+                            <iconify-icon icon="lucide:download" class="text-gray-300 group-hover:text-amber-600 transition-colors"></iconify-icon>
+                        </a>
+                        <a href="#" class="flex items-center gap-4 p-4 rounded-xl border border-gray-100 hover:border-pink-200 hover:bg-pink-50/30 transition-all duration-300 group">
+                            <div class="w-10 h-10 rounded-lg bg-pink-50 flex items-center justify-center flex-shrink-0 group-hover:bg-pink-100 transition-colors">
+                                <iconify-icon icon="lucide:file-image" class="text-pink-600"></iconify-icon>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-semibold text-gray-800 truncate">Skema Profil Pelajar Pancasila</p>
+                                <p class="text-xs text-gray-400">PDF · 1.8 MB</p>
+                            </div>
+                            <iconify-icon icon="lucide:download" class="text-gray-300 group-hover:text-pink-600 transition-colors"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== KONTAK ===== -->
+    <section id="kontak" class="py-20 lg:py-28 relative overflow-hidden"
+             style="background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 50%, #f5f3ff 100%);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="text-center mb-12 animate-on-scroll">
+                <span class="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-blue-600 mb-4">📍 Kontak</span>
+                <h2 class="text-3xl lg:text-5xl font-bold leading-[0.95] tracking-tight mb-5 text-gray-900">
+                    Hubungi <span class="gradient-text">Kami</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="card-hover animate-on-scroll bg-white rounded-2xl border border-gray-100 p-6 text-center hover:shadow-xl hover:shadow-blue-100/50 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-500/20">
+                        <iconify-icon icon="lucide:map-pin" class="text-white text-xl"></iconify-icon>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 mb-1">Alamat</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">Dinas Pendidikan Kabupaten Kediri, Jl. Veteran No. 1, Ngadiluwih</p>
+                </div>
+                <div class="card-hover animate-on-scroll bg-white rounded-2xl border border-gray-100 p-6 text-center hover:shadow-xl hover:shadow-violet-100/50 transition-all duration-500" style="transition-delay:0.1s;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-violet-500/20">
+                        <iconify-icon icon="lucide:mail" class="text-white text-xl"></iconify-icon>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 mb-1">Email</h4>
+                    <p class="text-xs text-gray-400">mgmp@kedirikab.go.id</p>
+                    <p class="text-xs text-gray-400">info.mgmp@kedirikab.go.id</p>
+                </div>
+                <div class="card-hover animate-on-scroll bg-white rounded-2xl border border-gray-100 p-6 text-center hover:shadow-xl hover:shadow-emerald-100/50 transition-all duration-500" style="transition-delay:0.2s;">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/20">
+                        <iconify-icon icon="lucide:phone" class="text-white text-xl"></iconify-icon>
+                    </div>
+                    <h4 class="text-sm font-bold text-gray-800 mb-1">Telepon</h4>
+                    <p class="text-xs text-gray-400">(0354) 123456</p>
+                    <p class="text-xs text-gray-400">Senin - Jumat, 08.00 - 15.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="relative overflow-hidden" style="background: linear-gradient(160deg, #0f172a 0%, #1e3a5f 40%, #312e81 100%);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+            <div class="grid md:grid-cols-4 gap-10 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                            <iconify-icon icon="lucide:graduation-cap" class="text-white text-lg"></iconify-icon>
+                        </div>
+                        <div>
+                            <span class="text-base font-bold text-white">Forum MGMP</span>
+                            <span class="block text-[10px] font-bold uppercase tracking-[0.15em] text-blue-300/70">Kabupaten Kediri</span>
+                        </div>
+                    </div>
+                    <p class="text-sm font-light text-white/30 leading-relaxed max-w-sm mb-5">
+                        Wadah berhimpun guru mata pelajaran se-Kabupaten Kediri untuk meningkatkan kompetensi profesional pendidik demi pendidikan yang berkualitas.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-br hover:from-blue-500 hover:to-violet-500 hover:border-transparent transition-all duration-300">
+                            <iconify-icon icon="lucide:facebook" class="text-white/40 text-sm"></iconify-icon>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-br hover:from-pink-500 hover:to-rose-500 hover:border-transparent transition-all duration-300">
+                            <iconify-icon icon="lucide:instagram" class="text-white/40 text-sm"></iconify-icon>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-br hover:from-sky-400 hover:to-blue-500 hover:border-transparent transition-all duration-300">
+                            <iconify-icon icon="lucide:youtube" class="text-white/40 text-sm"></iconify-icon>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gradient-to-br hover:from-green-500 hover:to-emerald-500 hover:border-transparent transition-all duration-300">
+                            <iconify-icon icon="lucide:message-circle" class="text-white/40 text-sm"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-400 mb-5">Navigasi</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#beranda" class="text-sm font-light text-white/30 hover:text-white transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="text-sm font-light text-white/30 hover:text-white transition-colors">Tentang</a></li>
+                        <li><a href="#forum" class="text-sm font-light text-white/30 hover:text-white transition-colors">Forum Diskusi</a></li>
+                        <li><a href="#berita" class="text-sm font-light text-white/30 hover:text-white transition-colors">Berita</a></li>
+                        <li><a href="#anggota" class="text-sm font-light text-white/30 hover:text-white transition-colors">Anggota</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-[10px] font-bold uppercase tracking-[0.2em] text-violet-400 mb-5">MGMP</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#" class="text-sm font-light text-white/30 hover:text-white transition-colors">Bahasa Indonesia</a></li>
+                        <li><a href="#" class="text-sm font-light text-white/30 hover:text-white transition-colors">Matematika</a></li>
+                        <li><a href="#" class="text-sm font-light text-white/30 hover:text-white transition-colors">IPA</a></li>
+                        <li><a href="#" class="text-sm font-light text-white/30 hover:text-white transition-colors">IPS</a></li>
+                        <li><a href="#" class="text-sm font-light text-white/30 hover:text-white transition-colors">Bahasa Inggris</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p class="text-[11px] text-white/15">© 2025 Forum MGMP Kabupaten Kediri. Dinas Pendidikan Kabupaten Kediri.</p>
+                <p class="text-[11px] text-white/15">🔬 Meningkatkan Kualitas Pendidikan</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div id="loginModal" class="fixed inset-0 z-[200] hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeLogin()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md relative z-10 overflow-hidden">
+                <div class="h-2 bg-gradient-to-r from-blue-500 via-violet-500 to-purple-500"></div>
+                <div class="p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Login Anggota</h3>
+                            <p class="text-xs text-gray-400 mt-0.5">Masuk ke forum MGMP Kab. Kediri</p>
+                        </div>
+                        <button onclick="closeLogin()" class="w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
+                            <iconify-icon icon="lucide:x" class="text-gray-400"></iconify-icon>
+                        </button>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5 block">NIP / Email</label>
+                            <input type="text" placeholder="Masukkan NIP atau email" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5 block">Password</label>
+                            <input type="password" placeholder="Masukkan password" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all">
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                <span class="text-xs text-gray-500">Ingat saya</span>
+                            </label>
+                            <a href="#" class="text-xs text-blue-600 hover:text-blue-700 font-medium">Lupa password?</a>
+                        </div>
+                        <button onclick="doLogin()" class="w-full btn-primary text-white py-3.5 rounded-xl text-xs font-bold uppercase tracking-widest hover:-translate-y-0.5 transition-all duration-300 shadow-lg shadow-blue-500/20">
+                            Masuk
+                        </button>
+                        <p class="text-center text-xs text-gray-400">Belum terdaftar? <a href="#" class="text-blue-600 font-semibold hover:underline">Daftar di sini</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== NEW TOPIC MODAL ===== -->
+    <div id="topicModal" class="fixed inset-0 z-[200] hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeNewTopic()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg relative z-10 overflow-hidden max-h-[90vh] overflow-y-auto">
+                <div class="h-2 bg-gradient-to-r from-blue-500 via-violet-500 to-purple-500"></div>
+                <div class="p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Buat Topik Baru</h3>
+                            <p class="text-xs text-gray-400 mt-0.5">Ajukan pertanyaan atau diskusi</p>
+                        </div>
+                        <button onclick="closeNewTopic()" class="w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
+                            <iconify-icon icon="lucide:x" class="text-gray-400"></iconify-icon>
+                        </button>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5 block">Kategori</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all text-gray-600">
+                                <option>Kurikulum</option>
+                                <option>Asesmen</option>
+                                <option>Media Pembelajaran</option>
+                                <option>Info Kegiatan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5 block">Judul Topik</label>
+                            <input type="text" id="topicTitle" placeholder="Tulis judul diskusi..." class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5 block">Isi Diskusi</label>
+                            <textarea id="topicBody" rows="5" placeholder="Tulis isi diskusi secara lengkap..." class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition-all resize-none"></textarea>
+                        </div>
+                        <button onclick="submitTopic()" class="w-full btn-primary text-white py-3.5 rounded-xl text-xs font-bold uppercase tracking-widest hover:-translate-y-0.5 transition-all duration-300 shadow-lg shadow-blue-500/20">
+                            <iconify-icon icon="lucide:send" class="text-sm mr-2"></iconify-icon>Kirim Topik
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div id="toastBox" class="fixed bottom-6 right-6 z-[300] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ---- Scroll Animations ----
+        const obs = new IntersectionObserver(e => {
+            e.forEach(el => { if(el.isIntersecting) { el.target.classList.add('animate'); obs.unobserve(el.target); } });
+        }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" });
+        document.querySelectorAll('.animate-on-scroll').forEach(el => obs.observe(el));
+
+        // ---- Navbar Scroll ----
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('nav-scrolled', window.scrollY > 80));
+
+        // ---- Mobile Menu ----
+        const mb = document.getElementById('mobileMenuBtn'), mm = document.getElementById('mobileMenu'), mi = document.getElementById('menuIcon');
+        let mo = false;
+        mb.addEventListener('click', () => { mo=!mo; mm.classList.toggle('hidden'); mi.setAttribute('icon', mo?'lucide:x':'lucide:menu'); });
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => { mm.classList.add('hidden'); mo=false; mi.setAttribute('icon','lucide:menu'); }));
+
+        // ---- Forum Data ----
+        const forumData = [
+            { id:1, cat:'kurikulum', title:'Bagaimana cara menyusun modul ajar yang sesuai dengan profil pelajar pancasila?', author:'Bu Sari, S.Pd.', school:'SMAN 1 Ngadiluwih', replies:12, views:234, time:'2 jam lalu', hot:true },
+            { id:2, cat:'asesmen', title:'Perbedaan asesmen diagnostik dan asesmen formatif dalam kurikulum merdeka', author:'Pak Budi, M.Pd.', school:'SMAN 2 Kediri', replies:8, views:189, time:'5 jam lalu', hot:false },
+            { id:3, cat:'media', title:'Rekomendasi aplikasi gratis untuk membuat media pembelajaran interaktif', author:'Bu Dewi, S.Pd.', school:'SMPN 1 Gampengrejo', replies:23, views:456, time:'1 hari lalu', hot:true },
+            { id:4, cat:'info', title:'Informasi pendaftaran workshop kurikulum merdeka batch 3', author:'Admin MGMP', school:'Dinas Pendidikan', replies:5, views:312, time:'1 hari lalu', hot:false },
+            { id:5, cat:'kurikulum', title:'Strategi diferensiasi pembelajaran untuk siswa dengan kebutuhan khusus', author:'Pak Hendra, S.Pd.', school:'SMAN 3 Pare', replies:15, views:267, time:'2 hari lalu', hot:false },
+            { id:6, cat:'asesmen', title:'Tips membuat soal HOTS yang sesuai dengan AKM', author:'Bu Ratna, M.Pd.', school:'SMAN 1 Kepung', replies:19, views:398, time:'3 hari lalu', hot:true },
+            { id:7, cat:'media', title:'Berbagi pengalaman menggunakan Canva untuk membuat poster pembelajaran', author:'Pak Andi, S.Pd.', school:'SMPN 3 Ngancar', replies:7, views:145, time:'3 hari lalu', hot:false },
+            { id:8, cat:'info', title:'Jadwal rapat koordinasi MGMP se-Kabupaten Kediri bulan Januari 2025', author:'Admin MGMP', school:'Dinas Pendidikan', replies:3, views:178, time:'4 hari lalu', hot:false },
+        ];
+
+        const catColors = {
+            kurikulum: { bg:'bg-blue-50', text:'text-blue-600', border:'border-blue-100' },
+            asesmen: { bg:'bg-violet-50', text:'text-violet-600', border:'border-violet-100' },
+            media: { bg:'bg-emerald-50', text:'text-emerald-600', border:'border-emerald-100' },
+            info: { bg:'bg-amber-50', text:'text-amber-600', border:'border-amber-100' },
+        };
+        const catLabels = { kurikulum:'Kurikulum', asesmen:'Asesmen', media:'Media Pembelajaran', info:'Info Kegiatan' };
+
+        function renderForum(filter = 'semua') {
+            const list = document.getElementById('forumList');
+            const filtered = filter === 'semua' ? forumData : forumData.filter(f => f.cat === filter);
+            document.getElementById('forumCount').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="p-12 text-center"><iconify-icon icon="lucide:search-x" class="text-3xl text-gray-200 mb-3"></iconify-icon><p class="text-sm text-gray-400">Tidak ada topik dalam kategori ini</p></div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map((f, i) => {
+                const cc = catColors[f.cat];
+                const initials = f.author.split(' ').slice(0,2).map(w => w[0]).join('');
+                return `
+                <div class="forum-row flex items-center gap-4 px-5 sm:px-6 py-4 ${i < filtered.length - 1 ? 'border-b border-gray-100' : ''} cursor-pointer" onclick="showToast('Silakan login untuk melihat detail diskusi', 'blue')">
+                    <div class="hidden sm:flex w-10 h-10 rounded-xl bg-gradient-to-br from-blue-100 to-violet-100 items-center justify-center flex-shrink-0">
+                        <span class="text-xs font-bold text-blue-600">${initials}</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-1 flex-wrap">
+                            ${f.hot ? '<span class="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-red-50 text-red-500 border border-red-100">🔥 Hot</span>' : ''}
+                            <span class="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded ${cc.bg} ${cc.text} ${cc.border} border">${catLabels[f.cat]}</span>
+                        </div>
+                        <h4 class="text-sm font-semibold text-gray-800 truncate hover:text-blue-600 transition-colors">${f.title}</h4>
+                        <p class="text-[11px] text-gray-400 mt-0.5">${f.author} · ${f.school}</p>
+                    </div>
+                    <div class="hidden sm:flex flex-col items-end gap-1 flex-shrink-0">
+                        <span class="text-[11px] text-gray-400">${f.time}</span>
+                        <div class="flex items-center gap-3 text-[11px] text-gray-400">
+                            <span class="flex items-center gap-1"><iconify-icon icon="lucide:message-circle" class="text-xs"></iconify-icon>${f.replies}</span>
+                            <span class="flex items-center gap-1"><iconify-icon icon="lucide:eye" class="text-xs"></iconify-icon>${f.views}</span>
+                        </div>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-300 text-sm flex-shrink-0 hidden sm:block"></iconify-icon>
+                </div>`;
+            }).join('');
+        }
+
+        function filterForum(cat) {
+            document.querySelectorAll('.ftab').forEach(t => {
+                if (t.dataset.ft === cat) {
+                    t.className = 'ftab tab-active px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-widest transition-all duration-300';
+                } else {
+                    t.className = 'ftab px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-widest bg-white border border-gray-200 text-gray-500 hover:border-blue-300 hover:text-blue-600 transition-all duration-300';
+                }
+            });
+            renderForum(cat);
+        }
+
+        // ---- MGMP Grid ----
+        const mgmpList = [
+            { name:'Bahasa Indonesia', icon:'lucide:book-open', members:120, color:'from-blue-500 to-blue-600' },
+            { name:'Matematika', icon:'lucide:calculator', members:98, color:'from-violet-500 to-purple-600' },
+            { name:'IPA', icon:'lucide:flask-conical', members:85, color:'from-emerald-500 to-teal-600' },
+            { name:'IPS', icon:'lucide:globe', members:72, color:'from-amber-500 to-orange-600' },
+            { name:'Bahasa Inggris', icon:'lucide:languages', members:110, color:'from-pink-500 to-rose-600' },
+            { name:'PKn', icon:'lucide:landmark', members:65, color:'from-cyan-500 to-sky-600' },
+            { name:'Penjaskes', icon:'lucide:dumbbell', members:58, color:'from-red-500 to-rose-600' },
+            { name:'Seni Budaya', icon:'lucide:palette', members:52, color:'from-fuchsia-500 to-pink-600' },
+            { name:'TIK', icon:'lucide:monitor', members:78, color:'from-indigo-500 to-blue-600' },
+            { name:'PAI', icon:'lucide:book-heart', members:90, color:'from-green-500 to-emerald-600' },
+            { name:'BK', icon:'lucide:heart-handshake', members:45, color:'from-teal-500 to-cyan-600' },
+            { name:'Prakarya', icon:'lucide:wrench', members:38, color:'from-orange-500 to-amber-600' },
+        ];
+
+        function renderMGMP() {
+            const grid = document.getElementById('mgmpGrid');
+            grid.innerHTML = mgmpList.map((m, i) => `
+                <div class="card-hover animate-on-scroll bg-white rounded-2xl border border-gray-100 p-5 hover:shadow-xl hover:shadow-blue-100/30 transition-all duration-500 cursor-pointer group" style="transition-delay:${i*0.05}s;" onclick="showToast('Halaman detail ${m.name} — segera hadir!', 'violet')">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${m.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <iconify-icon icon="${m.icon}" class="text-white text-lg"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-800 group-hover:text-blue-600 transition-colors">MGMP ${m.name}</h4>
+                            <p class="text-[11px] text-gray-400">${m.members} anggota</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex -space-x-2">
+                            ${[1,2,3].map(n => `<div class="w-6 h-6 rounded-full bg-gradient-to-br ${m.color} border-2 border-white flex items-center justify-center"><span class="text-[8px] text-white font-bold">${n}</span></div>`).join('')}
+                            <div class="w-6 h-6 rounded-full bg-gray-100 border-2 border-white flex items-center justify-center"><span class="text-[8px] text-gray-400 font-bold">+</span></div>
+                        </div>
+                        <iconify-icon icon="lucide:arrow-up-right" class="text-gray-300 group-hover:text-blue-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300"></iconify-icon>
+                    </div>
+                </div>
+            `).join('');
+            // Re-observe
+            document.querySelectorAll('#mgmpGrid .animate-on-scroll').forEach(el => obs.observe(el));
+        }
+
+        // ---- Modals ----
+        function openLogin() { document.getElementById('loginModal').classList.remove('hidden'); document.body.style.overflow='hidden'; }
+        function closeLogin() { document.getElementById('loginModal').classList.add('hidden'); document.body.style.overflow=''; }
+        function doLogin() { closeLogin(); showToast('Fitur login akan segera tersedia!', 'blue'); }
+        function openNewTopic() { document.getElementById('topicModal').classList.remove('hidden'); document.body.style.overflow='hidden'; }
+        function closeNewTopic() { document.getElementById('topicModal').classList.add('hidden'); document.body.style.overflow=''; }
+        function submitTopic() {
+            const title = document.getElementById('topicTitle').value.trim();
+            if (!title) { showToast('Judul topik tidak boleh kosong!', 'red'); return; }
+            closeNewTopic();
+            showToast('Topik berhasil dikirim! Menunggu moderasi.', 'green');
+            document.getElementById('topicTitle').value = '';
+            document.getElementById('topicBody').value = '';
+        }
+
+        // ---- Toast ----
+        function showToast(message, type = 'blue') {
+            const box = document.getElementById('toastBox');
+            const t = document.createElement('div');
+            const colors = { blue:'border-blue-200 bg-blue-50', green:'border-green-200 bg-green-50', red:'border-red-200 bg-red-50', violet:'border-violet-200 bg-violet-50' };
+            const icons = { blue:'lucide:info', green:'lucide:check-circle', red:'lucide:alert-circle', violet:'lucide:bell' };
+            const iconColors = { blue:'text-blue-500', green:'text-green-500', red:'text-red-500', violet:'text-violet-500' };
+            t.className = `toast pointer-events-auto flex items-center gap-3 px-5 py-3 rounded-xl border ${colors[type]} shadow-xl max-w-sm`;
+            t.innerHTML = `<iconify-icon icon="${icons[type]}" class="${iconColors[type]} text-lg flex-shrink-0"></iconify-icon><span class="text-sm font-medium text-gray-700">${message}</span>`;
+            box.appendChild(t);
+            setTimeout(() => { t.classList.add('toast-out'); setTimeout(() => t.remove(), 250); }, 3500);
+        }
+
+        // ---- Smooth Scroll ----
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                const h = this.getAttribute('href');
+                if (h === '#') return;
+                e.preventDefault();
+                document.querySelector(h)?.scrollIntoView({ behavior:'smooth', block:'start' });
+            });
+        });
+
+        // ---- Init ----
+        renderForum();
+        renderMGMP();
+    </script>
+</body>
+</html>
